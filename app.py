@@ -79,7 +79,7 @@ st.markdown(
     """
 **Erstes Stück der Korrelations-Reihe** (Wurzel): Ein Disponent legt zwei Kennzahlen je Standort-Woche nebeneinander, das **Auftragsvolumen** gegen den Plan und die **Überstunden**, und
 liest daraus **eine** Zahl, die **Pearson-Korrelation r**. Die Daten sind simuliert, die **wahre Korrelation ist bekannt**; so lässt sich messen, was die Zahl wert ist. Drei Dinge stehen im Mittelpunkt:
-**dasselbe r kann ganz verschiedene Bilder tragen**, das übliche **95 %-Intervall trifft bei schweren Rändern nicht** (und wird bei t(3), t(5) und Lognormal mit mehr Daten schlechter), und **„unkorreliert“ heißt nicht „unabhängig“**.
+**dasselbe r kann für ganz verschiedene Bilder stehen**, das übliche **95 %-Intervall trifft bei schweren Rändern nicht** (und wird bei t(3), t(5) und Lognormal mit mehr Daten schlechter), und **„unkorreliert“ heißt nicht „unabhängig“**.
 
 Weiter unten: sechs Experimente (**🔬**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Ursachen und Störgrößen gehören nicht hierher
 (Linie *Kausale Diagramme und Adjustierung*), Rangmaße kommen im nächsten Stück.
@@ -316,7 +316,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Geradlinigkeit:** r misst nur die Geradlinigkeit | dasselbe r = 0,8 trägt Wolke, Kurve und einen einzelnen Punkt (Experiment 1); Parabel oder Kreis ergeben r ≈ 0 trotz Abhängigkeit | Rangmaße (nächstes Stück), nichtlineare Abhängigkeit (Stück 3) |
+| **Geradlinigkeit:** r misst nur die Geradlinigkeit | dasselbe r = 0,8 gehört zu Wolke, Kurve und einem einzelnen Punkt (Experiment 1); Parabel oder Kreis ergeben r ≈ 0 trotz Abhängigkeit | Rangmaße (nächstes Stück), nichtlineare Abhängigkeit (Stück 3) |
 | **Kein einzelner Punkt dominiert** | ein Punkt bei fünf Standardabweichungen macht bei n = 30 meist aus Unabhängigkeit einen „signifikanten“ Befund (Experiment 4) | Rangmaße (nächstes Stück) |
 | **Schwache Ränder:** Fisher-z setzt bei elliptischen Verteilungen eine Kurtosis wie die Normalverteilung voraus | die Abdeckung fällt bei t(3) mit n von 0,85 auf rund 0,5 (Experiment 2 und 3) | Bootstrap hilft nur zum Teil; robuste Maße (Stück 2 und 3) |
 | **Unabhängige Beobachtungen:** jede Zeile ein unabhängiges Paar | Reihen in der Zeit verletzen das; dann sind r und der Test irreführend | Scheinkorrelation in Zeitreihen (Stück 4) |

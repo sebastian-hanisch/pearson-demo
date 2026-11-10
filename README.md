@@ -7,7 +7,7 @@ Erstes Stück (Wurzel) der Korrelations-Reihe in der „Konzepte“-Reihe für d
 
 ## Warum dieses Problem
 
-Die Korrelation ist die Zahl, zu der man als Erstes greift. Die Demo fragt, was sie sagt und wann die Sicherheitsangabe nicht trägt, und kommt auf drei Befunde: **dasselbe r trägt ganz verschiedene Bilder**, das übliche **Fisher-Intervall verfehlt bei schweren Rändern die 95 % und wird bei t(3), t(5) und Lognormal mit mehr Daten schlechter** (bei kontaminierten Daten bleibt es ab n = 100 bei 55,5 bis 58,6 %), und **„unkorreliert“ heißt nicht „unabhängig“**: gemeinsame Streuung (Spitzenwochen) lässt den Test auf ρ = 0 bei wahrem ρ = 0 bei t(3) und kontaminierten Daten in 23 bis 45 % der Läufe anschlagen (t(5): 13 bis 19 %, t(10): 8 bis 9 %).
+Die Korrelation ist die Zahl, zu der man als Erstes greift. Die Demo fragt, was sie sagt und wann die Sicherheitsangabe nicht gilt, und kommt auf drei Befunde: **dasselbe r steht für ganz verschiedene Bilder**, das übliche **Fisher-Intervall verfehlt bei schweren Rändern die 95 % und wird bei t(3), t(5) und Lognormal mit mehr Daten schlechter** (bei kontaminierten Daten bleibt es ab n = 100 bei 55,5 bis 58,6 %), und **„unkorreliert“ heißt nicht „unabhängig“**: gemeinsame Streuung (Spitzenwochen) lässt den Test auf ρ = 0 bei wahrem ρ = 0 bei t(3) und kontaminierten Daten in 23 bis 45 % der Läufe anschlagen (t(5): 13 bis 19 %, t(10): 8 bis 9 %).
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -38,7 +38,7 @@ Alle Messzahlen stehen in `tests/test_claims.py` (Raster-Werte gegen die JSON-Da
 
 | Frage | Befund |
 |---|---|
-| Wie verschieden kann dasselbe r aussehen? (Experiment 1, n = 40, 50 Seeds) | Bei **r = 0,8** haben die sechs konstruierten Formen ein mittleres Spearman von **0,08 bis 0,83** und eine mittlere Steigung von **0,57 bis 1,73** (die Spannweite gehört zu diesen sechs Formen, nicht zu allem, was dasselbe r tragen kann). Beim Hebelpunkt ist Spearman 0,08, und sein einziger Punkt trägt das ganze r (Weglassen: Änderung 0,80); beim Gegenausreißer senkt ein Punkt r um 0,17. |
+| Wie verschieden kann dasselbe r aussehen? (Experiment 1, n = 40, 50 Seeds) | Bei **r = 0,8** haben die sechs konstruierten Formen ein mittleres Spearman von **0,08 bis 0,83** und eine mittlere Steigung von **0,57 bis 1,73** (die Spannweite gehört zu diesen sechs Formen, nicht zu allem, was zum selben r gehören kann). Beim Hebelpunkt ist Spearman 0,08, und sein einziger Punkt macht das ganze r aus (Weglassen: Änderung 0,80); beim Gegenausreißer senkt ein Punkt r um 0,17. |
 | Hält das Fisher-Intervall bei Normalverteilung? | Ja: **93,6 bis 95,3 %** in allen 21 Zellen (7 Größen · 3 ρ). Der Perzentil-Bootstrap deckt bei n = 10 nur 90,1 % (ρ = 0,5). |
 | Und bei schweren Rändern? (ρ = 0,5, n = 10 / 20 / 30 / 50 / 100 / 300 / 1 000) | **t(3):** Fisher-z 85,0 / 79,7 / 76,6 / 73,4 / 68,3 / 59,2 / **50,5 %**, Perzentil-Bootstrap 89,2 / 89,5 / 90,4 / 91,5 / 91,6 / 92,4 / 92,4 %, BCa 90,8 / 88,8 / 87,4 / 87,0 / 87,0 / 87,7 / 85,9 %. **t(5):** Fisher-z 90,0 → 79,7 %. **Lognormal σ = 1:** 86,0 → 65,6 %. **Kontaminiert:** 82,4 % bei n = 10, ab n = 100 zwischen 55,5 und 58,6 %. Bei t(3), t(5) und Lognormal **sinkt die Abdeckung mit n**; bei kontaminierten Daten bleibt sie ab n = 100 zwischen 55,5 und 58,6 %. |
 | Hängt das an ρ? | Bei t(3), n = 1 000 kaum (52,0 / 50,5 / 50,9 % für ρ = 0 / 0,5 / 0,9). Bei **Lognormal σ = 1** stark, weil das wahre r mit ρ wandert: 95,4 % (ρ = 0, wahres r 0), 65,6 % (ρ = 0,5, wahres r 0,378), 48,2 % (ρ = 0,9, wahres r 0,849). |
