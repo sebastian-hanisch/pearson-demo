@@ -309,7 +309,7 @@ def verdict_main(a: Analysis) -> tuple[str, str]:
     if not miss:
         return "success", f"{base} Alle drei Intervalle enthalten den wahren Wert. Ein einzelner Datensatz zeigt aber nur einen Treffer; wie oft sie treffen, zeigt erst die Wiederholung unten."
     if not hit:
-        return "warning", f"{base} Kein Intervall enthält den wahren Wert. Das kommt bei 95 %-Intervallen in etwa jedem zwanzigsten Datensatz vor, bei schweren Rändern oder Hebelpunkten deutlich öfter."
+        return "warning", f"{base} Kein Intervall enthält den wahren Wert. Ein einzelnes 95 %-Intervall soll den wahren Wert in etwa jedem zwanzigsten Datensatz verfehlen; bei schweren Rändern verfehlt Fisher-z ihn öfter (Experiment 2), und Hebelpunkte verschieben r zusätzlich (Experiment 4)."
     return "info", f"{base} Es enthalten ihn {', '.join(hit)}; es verfehlen ihn {', '.join(miss)}."
 
 

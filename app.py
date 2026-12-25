@@ -79,7 +79,7 @@ st.markdown(
     """
 **Erstes Stück der Korrelations-Reihe** (Wurzel): Ein Disponent legt zwei Kennzahlen je Standort-Woche nebeneinander, das **Auftragsvolumen** gegen den Plan und die **Überstunden**, und
 liest daraus **eine** Zahl, die **Pearson-Korrelation r**. Die Daten sind simuliert, die **wahre Korrelation ist bekannt**; so lässt sich messen, was die Zahl wert ist. Drei Dinge stehen im Mittelpunkt:
-**dasselbe r kann für ganz verschiedene Bilder stehen**, das übliche **95 %-Intervall trifft bei schweren Rändern nicht** (und wird bei t(3), t(5) und Lognormal mit mehr Daten schlechter), und **„unkorreliert“ heißt nicht „unabhängig“**.
+**dasselbe r kann für ganz verschiedene Bilder stehen**, das übliche **95 %-Intervall trifft bei schweren Rändern nicht** (bei t(3), t(5) und Lognormal mit ρ = 0,5 oder 0,9 wird es mit mehr Daten schlechter), und **„unkorreliert“ heißt nicht „unabhängig“**.
 
 Weiter unten: sechs Experimente (**🔬**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Ursachen und Störgrößen gehören nicht hierher
 (Linie *Kausale Diagramme und Adjustierung*), Rangmaße kommen im nächsten Stück.
@@ -171,7 +171,7 @@ st.markdown("---")
 # --- E1 Gleiches r, andere Bilder ----------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Experiment 1: Gleiches r, andere Bilder")
-st.caption(f"Sechs Punktwolken mit n = {C.SHAPE_N} und **genau** dem gewählten r (Abweichung unter 10⁻¹⁴). Die Tabelle mittelt über {len(C.SHAPE_SEEDS)} feste Zufallsstände.")
+st.caption(f"Sechs Punktwolken mit n = {C.SHAPE_N} und **genau** dem gewählten r (Abweichung unter 10⁻¹²). Die Tabelle mittelt über {len(C.SHAPE_SEEDS)} feste Zufallsstände.")
 target = st.slider("Zielwert r", C.SHAPE_TARGET_MIN, C.SHAPE_TARGET_MAX, C.DEFAULT_SHAPE_TARGET, step=0.05, key="shape_target")
 results = [(key, SH.SHAPES[key].label, SH.solve_shape(key, target, 1)) for key in SH.SHAPES]
 st.plotly_chart(build_shapes(results, target), width="stretch", key="shapes_chart")
@@ -223,7 +223,7 @@ st.markdown("---")
 st.subheader("🔬 Experiment 3: Das Gesetz hinter dem Versagen")
 st.markdown(
     "Bei t-verteilten Paaren mit gemeinsamem Skalenfaktor ist die Streuung von r um den Faktor **(ν − 2)/(ν − 4)** größer, als die Fisher-Formel annimmt "
-    "(bei ν ≤ 4 ist sie unendlich). Daraus folgt die erwartete Abdeckung 2Φ(1,96/√(1 + κ)) − 1. Die Tabelle stellt Vorhersage und Messung nebeneinander."
+    "(für ν ≤ 4 gilt die Formel nicht, der 4. Moment ist dann nicht endlich). Daraus folgt die erwartete Abdeckung 2Φ(1,96/√(1 + κ)) − 1. Die Tabelle stellt Vorhersage und Messung nebeneinander."
 )
 if grid is not None and grid.get("law"):
     lrho = st.selectbox("ρ", list(C.GRID_RHOS), index=1, key="law_rho")
@@ -234,7 +234,7 @@ if grid is not None and grid.get("law"):
         t3.append(f"| {nu} | {r['predicted']:.3f} | {r['measured']:.3f} (± {r['measured_sd']:.3f}) | {100 * r['cov_predicted']:.1f} % | {100 * r['cov_measured']:.1f} % |")
     st.markdown("\n".join(t3))
     st.plotly_chart(build_law(law_rows), width="stretch", key="law_chart")
-    st.caption(f"Vorgerechnet: n = {law_rows[0]['n']}, {law_rows[0]['runs']} Läufe je Zeile (Streuung des Faktors über die vier Seeds in Klammern). ν = 3 hat unendliche Kurtosis (der 4. Moment fehlt), die asymptotische Varianz von √n·r ist unendlich; die Abdeckung fällt in Experiment 2 bis n = 1 000 weiter (auf 50,5 %). "
+    st.caption(f"Vorgerechnet: n = {law_rows[0]['n']}, {law_rows[0]['runs']} Läufe je Zeile (Streuung des Faktors über die vier Seeds in Klammern). Bei ν = 3 ist der 4. Moment nicht endlich und r nicht √n-konsistent (Dürre und Vogel 2015); die Abdeckung fällt in Experiment 2 bis n = 1 000 weiter (auf 50,5 %). "
                "Bei ν = 5 ist der 8. Moment unendlich: der Faktor schwankt von Seed zu Seed stark, das Verdikt zählt nur ν ≥ 6.")
     kind, text = ev.verdict_law(law_rows)
     getattr(st, kind)(text)
@@ -318,8 +318,8 @@ st.markdown(
 |---|---|---|
 | **Geradlinigkeit:** r misst nur die Geradlinigkeit | dasselbe r = 0,8 gehört zu Wolke, Kurve und einem einzelnen Punkt (Experiment 1); Parabel oder Kreis ergeben r ≈ 0 trotz Abhängigkeit | Rangmaße (nächstes Stück), nichtlineare Abhängigkeit (Stück 3) |
 | **Kein einzelner Punkt dominiert** | ein Punkt bei fünf Standardabweichungen macht bei n = 30 meist aus Unabhängigkeit einen „signifikanten“ Befund (Experiment 4) | Rangmaße (nächstes Stück) |
-| **Schwache Ränder:** Fisher-z setzt bei elliptischen Verteilungen eine Kurtosis wie die Normalverteilung voraus | die Abdeckung fällt bei t(3) mit n von 0,85 auf rund 0,5 (Experiment 2 und 3) | Bootstrap hilft nur zum Teil; robuste Maße (Stück 2 und 3) |
-| **Unabhängige Beobachtungen:** jede Zeile ein unabhängiges Paar | Reihen in der Zeit verletzen das; dann sind r und der Test irreführend | Scheinkorrelation in Zeitreihen (Stück 4) |
+| **Keine schweren Ränder:** Fisher-z setzt bei elliptischen Verteilungen eine Kurtosis wie die Normalverteilung voraus | die Abdeckung fällt bei t(3) mit n von 0,85 auf rund 0,5 (Experiment 2 und 3) | Bootstrap hilft nur zum Teil; robuste Maße (Stück 2 und 3) |
+| **Unabhängige Beobachtungen:** jede Zeile ein unabhängiges Paar | Reihen in der Zeit verletzen das; dann können r und der Test irreführen | Scheinkorrelation in Zeitreihen (Stück 4) |
 | **Die wahre Korrelation ist bekannt** | nur in der Simulation; bei echten Daten fehlt der Maßstab, die Abdeckung lässt sich nicht messen | – |
 | **Eine Zahl für viele Variablen** | bei vielen Variablen entstehen viele Paare, und Zufallstreffer häufen sich | Korrelationsmatrix (Stück 5) |
 | **Zusammenhang ist keine Ursache** | r sagt nichts darüber, welche Kennzahl die andere bewegt | Linie *Kausale Diagramme und Adjustierung* |
@@ -355,7 +355,7 @@ $$ b = r\,\frac{s_y}{s_x}, \qquad r^2 = 1 - \frac{\sum_i (y_i-\hat y_i)^2}{\sum_
 
 $$ \left[\tanh\!\left(z - \frac{1{,}96}{\sqrt{n-3}}\right),\; \tanh\!\left(z + \frac{1{,}96}{\sqrt{n-3}}\right)\right] $$
 
-**Streuung bei schweren Rändern** (elliptische Verteilung, gemessen in Experiment 3, nicht hergeleitet):
+**Streuung bei schweren Rändern** (elliptische Verteilung mit endlichen vierten Momenten; bei Dürre und Vogel 2015, Bemerkung 2 (II), mit dem Faktor 1 + Exzess-Kurtosis/3; in Experiment 3 nachgemessen):
 
 $$ n\operatorname{Var}(r) \to (1+\kappa)(1-\rho^2)^2, \qquad \text{Abdeckung} \to 2\Phi\!\left(\frac{1{,}96}{\sqrt{1+\kappa}}\right) - 1 $$
 
@@ -367,7 +367,7 @@ $$ \frac{\text{RMSE}}{s_y} = \sqrt{1-r^2} $$
 
 $$ n = \left(\frac{z_{0{,}975} + z_{0{,}80}}{\operatorname{artanh}\rho}\right)^2 + 3 $$
 
-**Quellen.** In dieser Fassung sind keine Literaturangaben ausgewiesen; die Formeln stützen die Messungen der Experimente.
+**Quellen (gelesen).** Varianz von r: [Dürre und Vogel 2015](https://arxiv.org/abs/1506.02578). Fisher-Transformation, Perzentil- und BCa-Intervall: [Efron und Hastie, Computer Age Statistical Inference](https://hastie.su.domains/CASI/), Abschnitte 11.1 bis 11.4. Verschiedene Bilder bei gleichen Kennzahlen: [Matejka und Fitzmaurice 2017](https://doi.org/10.1145/3025453.3025912).
         """
     )
 

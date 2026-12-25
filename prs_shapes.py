@@ -41,7 +41,7 @@ def _gegenausreisser(t, a, b):
 
 def _zwei_gruppen(t, a, b):
     g = np.r_[np.zeros(len(a) // 2), np.ones(len(a) - len(a) // 2)]
-    return a + t * g, b + t * g                               # zwei Gruppen ohne Zusammenhang innen, um t entlang der Diagonale verschoben
+    return a + t * g, b + t * g                               # zwei Gruppen, um t entlang der Diagonale verschoben; innen nur im Mittel über die Seeds ohne Zusammenhang
 
 
 def _parabel(t, a, b):
@@ -66,7 +66,7 @@ SHAPES = {
     "wolke": Shape("Wolke", _wolke, C.SHAPE_N, 0.0, 50.0, "gewöhnliche elliptische Wolke"),
     "hebelpunkt": Shape("Hebelpunkt", _hebelpunkt, C.SHAPE_N - 1, 0.0, 1e4, "39 unkorrelierte Punkte und ein einzelner Punkt weit draußen"),
     "gegenausreisser": Shape("Gegenausreißer", _gegenausreisser, C.SHAPE_N - 1, 0.0, 1e4, "enger Zusammenhang, den ein einzelner Punkt gegen den Trend senkt"),
-    "zwei_gruppen": Shape("Zwei Gruppen", _zwei_gruppen, C.SHAPE_N, 0.0, 1e3, "zwei Gruppen ohne Zusammenhang innen, gegeneinander verschoben"),
+    "zwei_gruppen": Shape("Zwei Gruppen", _zwei_gruppen, C.SHAPE_N, 0.0, 1e3, "zwei gegeneinander verschobene Gruppen, innen nur im Mittel über die Seeds ohne Zusammenhang"),
     "parabel": Shape("Parabel mit Schräge", _parabel, C.SHAPE_N, 0.0, 1e3, "U-förmige Beziehung mit schwacher Steigung"),
     "kurve": Shape("Gekrümmte Kurve", _kurve, C.SHAPE_N, 1e-6, 1e3, "streng steigend, aber stark gekrümmt (Exponentialkurve mit Rauschen)"),
 }
