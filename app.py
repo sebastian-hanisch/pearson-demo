@@ -86,6 +86,17 @@ Weiter unten: sechs Experimente (**🔬**), **🚧 Wo die Annahmen enden** und d
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pearson-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine **Korrelation** ist eine einzige Zahl dafür, wie gut zwei Größen gemeinsam steigen und fallen, etwa Aufträge und Überstunden je Woche. Dieselbe Zahl kann aber aus sehr verschiedenen Punktbildern stammen: einer gewöhnlichen Wolke, einer Kurve, zwei Gruppen oder einem einzelnen Punkt weit draußen. Deshalb zeichnet man die Punkte und sieht nach, was dahintersteckt. Die Demo baut solche Bilder mit gleicher Zahl und prüft an erfundenen Daten mit bekanntem Zusammenhang, wie verlässlich die Zahl und ihre Sicherheitsangabe sind. Alles ist simuliert, die Ergebnisse gelten für diese Daten.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/pearson-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Pearson-Korrelation", expanded=True):
     st.markdown(
         """
@@ -330,6 +341,24 @@ st.caption("Familien und Zahlen sind simuliert; der gemeinsame Skalenfaktor ist 
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pearson-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Paare $(x_i, y_i)$; gesucht sind die Stärke des geradlinigen Zusammenhangs und ein Intervall für die wahre Korrelation $\rho$.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x_i, y_i$ | Beobachtungspaar (Auftragsabweichung, Überstunden) |
+| $r$ | gemessene Korrelation |
+| $\rho$ | Korrelationsparameter der Erzeugung; außer bei Lognormal die wahre Korrelation |
+| $n$ | Zahl der Paare |
+| $\nu$ | Freiheitsgrade der $t$-Verteilung |
+| $\kappa$ | Kurtosis-Größe, $1+\kappa = (\nu-2)/(\nu-4)$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/pearson-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $n$ Paare $(x_i, y_i)$; gesucht ist die Stärke des geradlinigen Zusammenhangs und ein Intervall für die wahre Korrelation $\rho$.
